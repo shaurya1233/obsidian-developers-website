@@ -1936,7 +1936,22 @@ function fix(){
   c.innerHTML='<img src="shaurya.jpg" alt="Shaurya Mittal, Founder and CEO" width="46" height="46" onerror="this.style.display=\'none\'"><span><b>Shaurya Mittal</b>Founder &amp; CEO, Obsidian Developers</span>';
   t.after(c)}
  const lg=document.querySelector(".od-nav .lg");
- if(lg&&!lg.querySelector("img.odlogo")){const im=new Image();im.className="odlogo";im.alt="";im.onload=()=>{lg.insertBefore(im,lg.firstChild);lg.classList.add("hasimg")};im.src="logo.jpg"}
+ if(lg){
+  const existing=lg.querySelectorAll("img.odlogo");
+  existing.forEach((image,index)=>{if(index>0)image.remove()});
+  if(!lg.querySelector("img.odlogo")&&!lg.dataset.odlogoLoading){
+   lg.dataset.odlogoLoading="1";
+   const im=new Image();im.className="odlogo";im.alt="";
+   im.onload=()=>{
+    delete lg.dataset.odlogoLoading;
+    if(!lg.isConnected)return;
+    if(!lg.querySelector("img.odlogo"))lg.insertBefore(im,lg.firstChild);
+    if(lg.querySelector("img.odlogo"))lg.classList.add("hasimg");
+   };
+   im.onerror=()=>{delete lg.dataset.odlogoLoading};
+   im.src="logo.jpg";
+  }
+ }
 }
 
 const TECH={"AI & ML":["OpenAI","Claude","Gemini","Llama","Mistral","Hugging Face","PyTorch","TensorFlow","LangChain","FAISS"],"Cloud":["AWS","Microsoft Azure","Google Cloud","Docker","Kubernetes","Terraform","Cloudflare","Vercel"],"Web & APIs":["Node.js","Next.js & React","TypeScript","Python & FastAPI","GraphQL","Tailwind CSS","Express.js","Django"],"Data":["PostgreSQL","Redis","MongoDB","Pinecone","Apache Kafka","Snowflake","ClickHouse","ChromaDB"],"3D & XR":["Three.js","WebGL","WebXR","Blender","Unity 3D","Unreal Engine 5","WebAssembly","ARCore"]};

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:page(services|industries|projects|technologies|about|founder|process|engagement|lab|faq|contact|book|lucknow|privacy|terms)",
+      "destination": "/index.html"
+    }
+  ]
+}
